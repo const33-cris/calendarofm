@@ -379,7 +379,8 @@
                     attention: row[9] || '',
                     optional: row[10] || '',
                     hours: row[11] || '',
-                    namedays: row[12] || ''
+                    namedays: row[12] || '',
+                    events: row[13] || ''
                 };
 
                 if (!calendarData[key]) {
@@ -425,6 +426,9 @@
         // Info blocks
         if (!isEmpty(entry.namedays)) {
             html += infoBlockSpecial('🎉 Іменини братів', entry.namedays.split(/\s*;\s*/).join('\n'), '#6F4E37', '#f5ede4');
+        }
+        if (!isEmpty(entry.events)) {
+            html += infoBlockSpecial('📅 Події', entry.events.split(/\s*;\s*/).join('\n'), '#6F4E37', '#efe6da');
         }
         if (!isEmpty(entry.mass)) {
             html += infoBlock('Меса', entry.mass, entry.color);
